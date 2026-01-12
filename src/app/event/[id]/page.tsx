@@ -1,6 +1,5 @@
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import Image from 'next/image'
 import {
   Server,
   Box,
@@ -146,16 +145,16 @@ export default async function EventPage({
             {event.images.map(image => (
               <a
                 key={image.id}
-                href={image.path}
+                href={image.path.startsWith('/uploads/') ? `/api/uploads${image.path.slice(8)}` : image.path}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative aspect-video rounded-lg overflow-hidden border"
+                className="group relative aspect-video rounded-lg overflow-hidden border bg-muted"
               >
-                <Image
-                  src={image.path}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={image.path.startsWith('/uploads/') ? `/api/uploads${image.path.slice(8)}` : image.path}
                   alt={image.altText || event.title}
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform"
+                  className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform"
                 />
                 <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                   <ExternalLink className="h-6 w-6 text-white" />

@@ -1,7 +1,6 @@
 'use client'
 
 import Link from 'next/link'
-import Image from 'next/image'
 import {
   Server,
   Box,
@@ -48,11 +47,11 @@ export function TimelineEvent({ event }: TimelineEventProps) {
           {/* Thumbnail (if exists) */}
           {thumbnail && (
             <div className="relative w-32 h-32 flex-shrink-0">
-              <Image
-                src={thumbnail.path}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={thumbnail.path.startsWith('/uploads/') ? `/api/uploads${thumbnail.path.slice(8)}` : thumbnail.path}
                 alt={thumbnail.altText || event.title}
-                fill
-                className="object-cover"
+                className="absolute inset-0 w-full h-full object-cover"
               />
             </div>
           )}
